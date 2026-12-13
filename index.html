@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Our Letters</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Hind+Siliguri:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<div id="float" aria-hidden="true"></div>
+
+<main id="login" class="card narrow">
+  <h1>Our Letters</h1>
+  <p>Only for the two of us.</p>
+  <form id="loginForm">
+    <label>Name<input id="name" required autocomplete="username"></label>
+    <label>Password<input id="password" type="password" required autocomplete="current-password"></label>
+    <button>Come in</button>
+    <p id="loginError" class="error" role="alert"></p>
+  </form>
+  <p id="demoNote" class="note" hidden>Demo: log in as Koushik / koushik or Heme / heme.</p>
+</main>
+
+<div id="app" hidden>
+  <header>
+    <h1>Our Letters</h1><span id="who"></span>
+    <nav>
+      <button data-view="home">Moments</button>
+      <button data-view="inbox">Inbox <b id="count" hidden></b></button>
+      <button data-view="write">Write</button>
+      <button data-view="account">Account</button>
+    </nav>
+  </header>
+  <p id="status" class="view" role="status"></p>
+
+  <section id="home" class="view">
+    <figure id="today" hidden><img alt="Picture of the day"><figcaption class="hand">Today's picture</figcaption></figure>
+    <form id="momentForm" class="card paper">
+      <h2>Share a moment</h2>
+      <label>Who is in it?<select id="kind"><option value="together">Us, together</option><option value="alone">Just me</option></select></label>
+      <label>Caption<input id="caption" maxlength="1000"></label>
+      <label>Photos (up to 6)<input id="momentFiles" type="file" accept="image/*" multiple required></label>
+      <button>Share</button>
+    </form>
+    <div id="feed"></div>
+  </section>
+
+  <section id="inbox" class="view" hidden><ul id="list"></ul></section>
+
+  <section id="write" class="view" hidden>
+    <form id="writeForm" class="card paper">
+      <input id="title" maxlength="120" placeholder="Title of your letter" required>
+      <textarea id="body" rows="14" maxlength="20000" placeholder="My love..." required></textarea>
+      <label>Pictures for this letter only (optional, up to 12)<input id="letterFiles" type="file" accept="image/*" multiple></label>
+      <div id="chosen" class="thumbs"></div>
+      <button>Seal and send</button>
+    </form>
+  </section>
+
+  <section id="account" class="view" hidden>
+    <form id="passForm" class="card paper">
+      <h2 id="passTitle">Change your password</h2>
+      <label>Current password<input id="current" type="password" required autocomplete="current-password"></label>
+      <label>New password (8 or more characters)<input id="next" type="password" minlength="8" required autocomplete="new-password"></label>
+      <button>Save password</button>
+      <p id="passStatus" role="status"></p>
+    </form>
+    <p><button id="logout" class="ghost">Log out</button></p>
+  </section>
+</div>
+
+<dialog id="alert">
+  <div class="envelope">&#9993;</div>
+  <h2>Hey, you got a new letter</h2>
+  <p id="alertText"></p>
+  <button id="openLetter">Open it</button>
+</dialog>
+
+<dialog id="reader">
+  <article class="card paper">
+    <h2 id="rTitle"></h2>
+    <p id="rMeta"></p>
+    <div id="rBody"></div>
+    <div id="rPhotos" class="photos"></div>
+    <div class="actions">
+      <button id="closeReader">Close</button>
+      <button id="deleteLetter" class="ghost">Delete</button>
+    </div>
+  </article>
+</dialog>
+
+<script src="config.js"></script>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

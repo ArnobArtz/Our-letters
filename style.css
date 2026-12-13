@@ -1,0 +1,72 @@
+:root{--night:#24121f;--plum:#4a1f3d;--rose:#c2375a;--paper:#fbf4e8;--ink:#38202b;--soft:#f3d7dc}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--soft);background:var(--night);font:500 18px/1.5 "Cormorant Garamond","Hind Siliguri",serif}
+#bg,#float{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#bg{z-index:-2;background:radial-gradient(circle at 50% 0,var(--plum),var(--night) 70%)}
+#bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 2s;animation:drift 14s ease-in-out infinite alternate}
+#bg img.on{opacity:.3}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.15) translate(-2%,-2%)}}
+#float{z-index:-1}
+#float figure{position:absolute;bottom:-260px;margin:0;width:150px;padding:8px 8px 26px;background:var(--paper);box-shadow:0 10px 30px #0008;animation:rise 18s linear forwards}
+#float img{display:block;width:100%;height:130px;object-fit:cover}
+@keyframes rise{to{transform:translateY(calc(-100vh - 300px)) rotate(var(--r))}}
+dialog #float,#reader #float{z-index:0}
+h1,h2,.hand{font-family:Caveat,"Hind Siliguri",cursive}
+h1{margin:0;font-size:2.4rem}
+h2{margin:0 0 4px;font-size:2rem}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;max-width:760px;margin:auto;padding:16px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.view{max-width:760px;margin:auto;padding:0 16px 60px}
+button,.file{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:7px 18px;background:var(--rose);color:#fff}
+button:disabled{opacity:.6}
+button:focus-visible,input:focus-visible,textarea:focus-visible,li:focus-visible{outline:3px solid #f2b84b}
+.ghost{background:transparent;border:1px solid currentColor;color:inherit}
+nav button b{background:#fff;color:var(--rose);border-radius:9px;padding:0 7px}
+.card{padding:28px;border-radius:14px;background:#3a1a30e6}
+.narrow{max-width:380px;margin:10vh auto;text-align:center}
+.paper{background:#fbf4e8ee;color:var(--ink);box-shadow:0 20px 60px #0007}
+label{display:block;text-align:left;margin:10px 0}
+input,textarea{display:block;width:100%;margin-top:4px;padding:10px;font:400 18px/1.6 "Cormorant Garamond","Hind Siliguri",serif;border:1px solid #c9a9a9;border-radius:8px;background:#fffdf8;color:var(--ink)}
+textarea{resize:vertical;margin:12px 0}
+.memorybox{border-top:1px dashed #c9a9a9;margin-bottom:16px}
+small{display:block;opacity:.75}
+.thumbs{display:flex;gap:10px;overflow-x:auto;padding:4px 0}
+.thumbs button{flex:none;padding:0;border-radius:8px;border:3px solid transparent;background:none;overflow:hidden}
+.thumbs button[aria-pressed=true]{border-color:var(--rose)}
+.thumbs img{display:block;width:84px;height:84px;object-fit:cover}
+.file{display:inline-block}
+.file input{position:absolute;opacity:0;width:1px}
+.file:focus-within{outline:3px solid #f2b84b}
+#list{list-style:none;padding:0}
+#list li{cursor:pointer;margin:12px 0;padding:14px 20px;border-radius:10px;background:#fbf4e8e6;color:var(--ink);transition:transform .2s}
+#list li:hover{transform:translateY(-3px)}
+#list li.unread{border-left:8px solid var(--rose);font-weight:700}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.grid figure{margin:0;padding:8px;background:var(--paper);color:var(--ink);text-align:center}
+.grid img{width:100%;height:150px;object-fit:cover}
+dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:min(640px,94vw);width:100%}
+dialog::backdrop{background:#1a0a15cc}
+#alert{max-width:min(360px,92vw);padding:28px;text-align:center;background:var(--paper);border-radius:16px}
+.envelope{font-size:70px;line-height:1;color:var(--rose);animation:wiggle 1.2s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) scale(1.1)}}
+#rBody{white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.2rem}
+#reader article{position:relative}
+.actions{display:flex;gap:8px;margin-top:20px}
+#reader[open]::backdrop{background:#1a0a1599}
+.error{color:#ff9aa8}
+.note{font-size:.95rem;opacity:.85}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#float{display:none}}
+#reader article{background:var(--paper)}
+.quick{display:flex;gap:8px;justify-content:center}
+.paper{color-scheme:light}
+select{font:inherit;padding:8px;border-radius:8px;width:100%}
+#today{margin:0 0 20px;padding:10px 10px 14px;background:var(--paper);color:var(--ink);text-align:center;border-radius:6px}
+#today img{display:block;width:100%;max-height:60vh;object-fit:cover}
+.post{margin:16px 0;padding:18px;border-radius:12px;background:#fbf4e8ee;color:var(--ink)}
+.post p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.photos{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.photos img{width:100%;height:220px;object-fit:cover;border-radius:6px}
+.post button{margin-top:10px;background:transparent;color:var(--rose);border:1px solid}
+#rPhotos{margin-top:16px}
+.card+.card{margin-top:16px}
